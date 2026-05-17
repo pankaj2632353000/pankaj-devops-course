@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Deployments</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background:#f4f6f8; }
+    .container { background:#fff; padding:20px; border-radius:8px; }
+    .card { margin-top:15px; padding:15px; border-left:5px solid #2ecc71; background:#f9f9f9; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Deployments in Kubernetes</h1>
+
+  <p>A Deployment manages Pods and ensures the desired number of replicas are running.</p>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li>Auto-scaling</li>
+    <li>Rolling updates</li>
+    <li>Rollback support</li>
+    <li>Self-healing</li>
+  </ul>
+
+  <div class="card">
+    <h3>Use Case</h3>
+    <p>Running multiple instances of an application for high availability.</p>
+  </div>
+
+  <h2>Example YAML</h2>
+  <pre>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+  </pre>
+
+  <h2>Command</h2>
+  <p><code>kubectl get deployments</code></p>
+
+</div>
+
+</body>
+</html>

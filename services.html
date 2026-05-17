@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Services</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f6f8;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    .container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card {
+      margin-top: 15px;
+      padding: 15px;
+      border-left: 5px solid #3498db;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+    code {
+      background: #eee;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Kubernetes Services</h1>
+
+    <p>
+      A <strong>Service</strong> in Kubernetes provides a stable network endpoint 
+      to access a group of Pods. Since Pods are dynamic and their IP addresses 
+      change, Services ensure reliable communication.
+    </p>
+
+    <h2>Why Services are Needed?</h2>
+    <ul>
+      <li>Pods are temporary and can be recreated anytime</li>
+      <li>Each Pod gets a new IP address</li>
+      <li>Services provide a fixed IP and DNS name</li>
+      <li>They enable load balancing across multiple Pods</li>
+    </ul>
+
+    <h2>Types of Services</h2>
+
+    <div class="card">
+      <h3>1. ClusterIP (Default)</h3>
+      <p>
+        Exposes the Service internally within the cluster.
+        Other Pods can access it, but not external users.
+      </p>
+      <p><strong>Use Case:</strong> Internal communication between microservices</p>
+    </div>
+
+    <div class="card">
+      <h3>2. NodePort</h3>
+      <p>
+        Exposes the Service on a static port on each Node's IP.
+        You can access it using: <code>NodeIP:Port</code>
+      </p>
+      <p><strong>Use Case:</strong> Testing or external access without load balancer</p>
+    </div>
+
+    <div class="card">
+      <h3>3. LoadBalancer</h3>
+      <p>
+        Creates an external load balancer (mainly in cloud environments).
+        It provides a public IP to access the application.
+      </p>
+      <p><strong>Use Case:</strong> Production apps exposed to the internet</p>
+    </div>
+
+    <h2>Example YAML</h2>
+
+    <pre>
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service
+spec:
+  selector:
+    app: my-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+    </pre>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li>Stable IP and DNS</li>
+      <li>Load balancing</li>
+      <li>Service discovery</li>
+      <li>Decouples frontend and backend</li>
+    </ul>
+
+    <h2>Command Example</h2>
+    <p>
+      View services using:
+      <code>kubectl get services</code>
+    </p>
+
+  </div>
+
+</body>
+</html>

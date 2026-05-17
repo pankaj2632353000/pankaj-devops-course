@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Pods</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background:#f4f6f8; }
+    .container { background:#fff; padding:20px; border-radius:8px; }
+    .card { margin-top:15px; padding:15px; border-left:5px solid #3498db; background:#f9f9f9; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Pods in Kubernetes</h1>
+
+  <p>A Pod is the smallest deployable unit in Kubernetes. It can contain one or more containers.</p>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li>Single or multiple containers</li>
+    <li>Shared network and storage</li>
+    <li>Each Pod has its own IP</li>
+    <li>Temporary (ephemeral)</li>
+  </ul>
+
+  <div class="card">
+    <h3>Use Case</h3>
+    <p>Running a containerized application like a web server.</p>
+  </div>
+
+  <h2>Example YAML</h2>
+  <pre>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+  </pre>
+
+  <h2>Command</h2>
+  <p><code>kubectl get pods</code></p>
+
+</div>
+
+</body>
+</html>
